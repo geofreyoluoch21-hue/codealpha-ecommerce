@@ -1,0 +1,45 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const path = require('path');
+const pool = require('./config/db');
+const authRoutes = require('./routes/authRoutes');
+const { notFound, errorHandler } = require('./middleware/errorHandler');
+
+// Stop immediately if the secret is missing, rather than failing later.
+if (!process.env.JWT_SECRET) {
+  console.error('JWT_SECRET is missing from your .env file');
+  process.exit(1);
+}
+
+const app = express();
+
+// Middleware: code that runs on every request before your routes.
+app.use(cors());
+app.use(express.json()); // lets us read JSON sent in request bodies
+
+// Serve the frontend files from the "public" folder.
+app.use(express.static(path.join(__dirname, '..', 'public')));
+
+// Health check route: proves the server AND database are working.
+app.get('/api/health', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT NOW() AS server_time');
+    res.json({ status: 'ok', database: 'connected', time: result.rows[0].server_time });
+  } catch (err) {
+    console.error('Health check failed:', err.message);
+    res.status(500).json({ status: 'error', database: 'not connected' });
+  }
+});
+
+// API routes
+app.use('/api/auth', authRoutes);
+
+// These two must stay LAST, after all routes.
+app.use(notFound);
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
