@@ -4,6 +4,8 @@ const cors = require('cors');
 const path = require('path');
 const pool = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const categoryRoutes = require('./routes/categoryRoutes'); // new
+const productRoutes = require('./routes/productRoutes');   // new
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 // Stop immediately if the secret is missing, rather than failing later.
@@ -34,6 +36,8 @@ app.get('/api/health', async (req, res) => {
 
 // API routes
 app.use('/api/auth', authRoutes);
+app.use('/api/categories', categoryRoutes); // new
+app.use('/api/products', productRoutes);    // new
 
 // These two must stay LAST, after all routes.
 app.use(notFound);
