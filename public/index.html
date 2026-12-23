@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="YourboyGeoff">
+  <title>CodeAlpha Store</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- CodeAlpha Internship, Task 1: E-commerce Store | Author: YourboyGeoff -->
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Quality products, delivered to you</h1>
+        <p>Browse electronics, clothing, books and home essentials.</p>
+        <form id="search-form" class="search-form" role="search">
+          <label for="search-input" class="sr-only">Search products</label>
+          <input id="search-input" type="search" maxlength="100" placeholder="Search products...">
+          <button class="btn btn-light" type="submit">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="container shop-layout">
+      <div class="toolbar">
+        <div id="category-list" class="chips" aria-label="Categories"></div>
+        <div>
+          <label for="sort-select" class="sr-only">Sort products</label>
+          <select id="sort-select" class="select">
+            <option value="newest">Newest first</option>
+            <option value="price_asc">Price: low to high</option>
+            <option value="price_desc">Price: high to low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="result-summary" class="result-summary" aria-live="polite"></p>
+      <div id="product-grid" class="product-grid"></div>
+      <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/shop.js"></script>
+</body>
+</html>
