@@ -1,11 +1,17 @@
+/**
+ * CodeAlpha Internship, Task 1: E-commerce Store
+ * File:   server/app.js
+ * Author: YourboyGeoff
+ */
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const pool = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
-const categoryRoutes = require('./routes/categoryRoutes'); // new
-const productRoutes = require('./routes/productRoutes');   // new
+const categoryRoutes = require('./routes/categoryRoutes');
+const productRoutes = require('./routes/productRoutes');
+const cartRoutes = require('./routes/cartRoutes'); // new
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 // Stop immediately if the secret is missing, rather than failing later.
@@ -36,8 +42,9 @@ app.get('/api/health', async (req, res) => {
 
 // API routes
 app.use('/api/auth', authRoutes);
-app.use('/api/categories', categoryRoutes); // new
-app.use('/api/products', productRoutes);    // new
+app.use('/api/categories', categoryRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/cart', cartRoutes); // new
 
 // These two must stay LAST, after all routes.
 app.use(notFound);
@@ -46,4 +53,5 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
+  console.log('Developed by YourboyGeoff');
 });

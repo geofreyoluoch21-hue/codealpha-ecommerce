@@ -9,7 +9,7 @@
     "dev": "nodemon server/app.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "YourboyGeoff",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
