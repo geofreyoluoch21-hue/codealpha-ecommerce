@@ -1,3 +1,8 @@
+/**
+ * CodeAlpha Internship, Task 1: E-commerce Store
+ * File:   server/middleware/auth.js
+ * Author: YourboyGeoff
+ */
 const jwt = require('jsonwebtoken');
 const pool = require('../config/db');
 
@@ -30,4 +35,12 @@ async function authenticate(req, res, next) {
   next();
 }
 
-module.exports = { authenticate };
+// Must run AFTER authenticate. The role comes from the database, not the token.
+function requireAdmin(req, res, next) {
+  if (!req.user || req.user.role !== 'admin') {
+    return res.status(403).json({ message: 'Admin access required' });
+  }
+  next();
+}
+
+module.exports = { authenticate, requireAdmin };

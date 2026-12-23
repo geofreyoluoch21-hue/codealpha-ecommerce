@@ -12,7 +12,8 @@ const authRoutes = require('./routes/authRoutes');
 const categoryRoutes = require('./routes/categoryRoutes');
 const productRoutes = require('./routes/productRoutes');
 const cartRoutes = require('./routes/cartRoutes');
-const orderRoutes = require('./routes/orderRoutes'); // new
+const orderRoutes = require('./routes/orderRoutes');
+const adminRoutes = require('./routes/adminRoutes'); // new
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 // Stop immediately if the secret is missing, rather than failing later.
@@ -46,7 +47,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/cart', cartRoutes);
-app.use('/api/orders', orderRoutes); // new
+app.use('/api/orders', orderRoutes);
+app.use('/api/admin', adminRoutes); // new
 
 // These two must stay LAST, after all routes.
 app.use(notFound);
