@@ -110,7 +110,7 @@ const App = (() => {
       text: (product.name || '?').trim().charAt(0).toUpperCase(),
     });
 
-    if (product.image_url && /^https?:\/\//i.test(product.image_url)) {
+        if (product.image_url && /^(https?:\/\/|\/images\/products\/)/i.test(product.image_url)) {
       const img = el('img', { src: product.image_url, alt: product.name, loading: 'lazy' });
       img.addEventListener('error', () => {
         img.remove();

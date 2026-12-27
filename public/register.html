@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="YourboyGeoff">
+  <title>Create account | CodeAlpha Store</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/forms.css">
+</head>
+<body>
+  <!-- CodeAlpha Internship, Task 1: E-commerce Store | Author: YourboyGeoff -->
+  <header id="site-header" class="site-header"></header>
+
+  <main class="auth-page">
+    <section class="auth-card">
+      <h1>Create your account</h1>
+      <p class="subtitle">It takes less than a minute.</p>
+
+      <div id="form-alert" class="alert alert-error" role="alert" hidden></div>
+
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="full_name">Full name</label>
+          <input class="form-input" id="full_name" name="full_name" type="text"
+                 autocomplete="name" maxlength="100" required aria-describedby="full_name-error">
+          <p class="form-error" id="full_name-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-input" id="email" name="email" type="email"
+                 autocomplete="email" maxlength="255" required aria-describedby="email-error">
+          <p class="form-error" id="email-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrap">
+            <input class="form-input" id="password" name="password" type="password"
+                   autocomplete="new-password" maxlength="72" required
+                   aria-describedby="password-hint password-error">
+            <button type="button" class="toggle-password" data-target="password" aria-pressed="false">Show</button>
+          </div>
+          <p class="form-hint" id="password-hint">At least 8 characters, with a letter and a number.</p>
+          <p class="form-error" id="password-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="confirm_password">Confirm password</label>
+          <div class="input-wrap">
+            <input class="form-input" id="confirm_password" name="confirm_password" type="password"
+                   autocomplete="new-password" maxlength="72" required aria-describedby="confirm_password-error">
+            <button type="button" class="toggle-password" data-target="confirm_password" aria-pressed="false">Show</button>
+          </div>
+          <p class="form-error" id="confirm_password-error"></p>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">Create account</button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="/login.html" data-keep-next>Log in</a></p>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

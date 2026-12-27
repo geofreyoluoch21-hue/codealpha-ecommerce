@@ -19,6 +19,21 @@ router.use(authenticate, requireAdmin);
 const STATUSES = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
 const UPDATABLE = ['name', 'description', 'price', 'stock_quantity', 'category_id', 'image_url', 'is_active'];
 
+// A picture may be a full http(s) link, or a file stored in this project's
+// public/images/products folder. Anything else (javascript:, data:, ...) is refused.
+const LOCAL_IMAGE = /^\/images\/products\/[A-Za-z0-9._-]+\.(svg|png|jpe?g|webp|gif)$/i;
+
+function isAllowedImage(value) {
+  if (typeof value !== 'string' || value.length > 500) return false;
+  if (LOCAL_IMAGE.test(value)) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'http:' || url.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 const idParam = param('id')
   .isInt({ min: 1, max: 2147483647 })
   .withMessage('Id must be a positive whole number');
@@ -39,9 +54,12 @@ function productRules(isCreate) {
     body('category_id').optional({ values: 'null' }).isInt({ min: 1, max: 2147483647 })
       .withMessage('Category id must be a positive whole number').toInt(),
     body('image_url').optional({ values: 'falsy' })
-      .isURL({ protocols: ['http', 'https'], require_protocol: true })
-      .withMessage('Image URL must start with http:// or https://')
-      .isLength({ max: 500 }).withMessage('Image URL is too long'),
+      .custom((value) => {
+        if (!isAllowedImage(value)) {
+          throw new Error('Image must be a full http(s) link or a path like /images/products/name.jpg');
+        }
+        return true;
+      }),
     body('is_active').optional().isBoolean().withMessage('is_active must be true or false').toBoolean(),
   ];
 }
